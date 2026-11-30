@@ -9391,6 +9391,64 @@ html.fx-no-breath #h3List li.highlight::after {
 #opacityPanel .setTabPane{display:none}
 #opacityPanel .setTabPane.active{display:block}
 </style>
+<style id="settingTabFxStyles">/* 设置面板：6 个选项卡的悬停 / 点击 / 选中动效（悬停与顶部工具栏按钮一致：轻轻上浮） */
+#opacityPanel .setTabBtn{position:relative;overflow:hidden;isolation:isolate;font-weight:600;
+ transition:transform .15s ease,filter .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease}
+/* 悬停：上浮 1px、亮度微升、阴影加深，底色泛一点淡紫 */
+#opacityPanel .setTabBtn:hover{transform:translateY(-1px);filter:brightness(1.04);background:#e1e4fb;color:#4f46e5;box-shadow:0 4px 10px rgba(99,102,241,.28)}
+/* 点击：按下缩小 + 中心水波 */
+#opacityPanel .setTabBtn::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle,rgba(99,102,241,.55),rgba(99,102,241,0) 70%);transform:scale(0);opacity:0}
+#opacityPanel .setTabBtn:active{transform:translateY(0) scale(.96);filter:brightness(.95)}
+#opacityPanel .setTabBtn:active::after{animation:tabFxRipple .5s ease-out}
+/* 选中：渐变紫底白字，切换瞬间弹一下；之后外圈紫色柔光呼吸，并间歇扫过一道高光 */
+#opacityPanel .setTabBtn.active{color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#a855f7);
+ --tab-base:0 2px 8px rgba(99,102,241,.45);--tab-ring:rgba(139,92,246,.55);box-shadow:var(--tab-base);
+ animation:tabFxPop .42s cubic-bezier(.34,1.56,.64,1),tabFxGlow 2.4s ease-in-out .45s infinite}
+#opacityPanel .setTabBtn.active:hover{color:#fff;filter:brightness(1.08);transform:translateY(-1px)}
+#opacityPanel .setTabBtn.active::after{background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+#opacityPanel .setTabBtn.active::before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;z-index:-1;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:setTabSheen 3.2s ease-in-out 1s infinite}
+@keyframes setTabSheen{0%{left:-70%}45%,100%{left:140%}}
+/* 跟随「特效开关」与系统「减少动态效果」 */
+html.fx-no-shine #opacityPanel .setTabBtn.active::before{display:none}
+html.fx-no-breath #opacityPanel .setTabBtn.active{animation:tabFxPop .42s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){
+ #opacityPanel .setTabBtn,#opacityPanel .setTabBtn::before,#opacityPanel .setTabBtn::after{animation:none!important;transition:background .15s ease,color .15s ease}
+ #opacityPanel .setTabBtn:hover,#opacityPanel .setTabBtn:active{transform:none}
+}
+</style>
+<style id="tabFxKeyframes">/* 选项卡动效共用关键帧（新增面板、设置面板共用；颜色通过 --tab-base / --tab-ring 传入） */
+@keyframes tabFxRipple{from{transform:scale(0);opacity:.9}to{transform:scale(10);opacity:0}}
+@keyframes tabFxPop{0%{transform:scale(.82)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes tabFxGlow{0%,100%{box-shadow:var(--tab-base),0 0 0 0 var(--tab-ring)}50%{box-shadow:var(--tab-base),0 0 0 4px transparent}}
+</style>
+<style id="addHeaderTabStyles">/* 新增内容面板：内容 / 大标题 / 小标题 / 图片 四个选项卡放在顶部标题栏里，带悬停 / 点击 / 切换动效 */
+.addHeadTabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#addPanel .addPanelHeader .addTabBtn{position:relative;overflow:hidden;isolation:isolate;height:26px;padding:0 14px;border-radius:13px;font-size:13px;font-weight:600;
+ background:rgba(255,255,255,.26);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.15);
+ transition:transform .15s ease,filter .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease}
+/* 悬停：与顶部工具栏按钮一致——轻轻上浮、亮度微升、阴影加深 */
+#addPanel .addPanelHeader .addTabBtn:hover{background:rgba(255,255,255,.42);transform:translateY(-1px);filter:brightness(1.08);
+ box-shadow:0 4px 10px rgba(0,0,0,.26)}
+/* 点击：按下回弹 + 中心扩散的水波 */
+#addPanel .addPanelHeader .addTabBtn::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:scale(0);opacity:0}
+#addPanel .addPanelHeader .addTabBtn:active{transform:translateY(0) scale(.97);filter:brightness(.94)}
+#addPanel .addPanelHeader .addTabBtn:active::after{animation:tabFxRipple .5s ease-out}
+/* 选中：白底紫字，切换瞬间弹一下，之后外圈柔光缓慢呼吸 */
+#addPanel .addPanelHeader .addTabBtn.active{background:#fff;color:#6d4fe0;text-shadow:none;
+ --tab-base:0 1px 4px rgba(0,0,0,.2);--tab-ring:rgba(255,255,255,.65);box-shadow:var(--tab-base);
+ animation:tabFxPop .42s cubic-bezier(.34,1.56,.64,1),tabFxGlow 2.4s ease-in-out .45s infinite}
+#addPanel .addPanelHeader .addTabBtn.active:hover{background:#fff;transform:translateY(-1px)}
+#addPanel .addPanelHeader .addTabBtn.active::after{background:radial-gradient(circle,rgba(139,92,246,.45),rgba(139,92,246,0) 70%)}
+/* 跟随「特效开关」与系统「减少动态效果」：关掉对应特效后不再播放 */
+html.fx-no-breath #addPanel .addPanelHeader .addTabBtn.active{animation:tabFxPop .42s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){
+ #addPanel .addPanelHeader .addTabBtn,#addPanel .addPanelHeader .addTabBtn::after{animation:none!important;transition:background .15s ease,color .15s ease}
+ #addPanel .addPanelHeader .addTabBtn:hover,#addPanel .addPanelHeader .addTabBtn:active{transform:none}
+}
+</style>
 <style id="ieHeaderTabStyles">/* ▼▼▼ 模块：css/22-ie-header-tab.css ▼▼▼ */
 
 /* 导入/导出面板：导入、导出 两个选项卡放在标题栏里（原标题文字已去掉） */
@@ -9500,14 +9558,13 @@ html.fx-no-breath #h3List li.highlight::after {
     <!-- 【新增】新增内容面板 -->
     <div class="addPanel" id="addPanel">
         <div class="addPanelHeader">
-            <h4>新增内容</h4>
+            <div class="addHeadTabs">
+                <button class="addTabBtn active" data-tab="content" type="button">内容</button>
+                <button class="addTabBtn" data-tab="h3" type="button">大标题</button>
+                <button class="addTabBtn" data-tab="h4" type="button">小标题</button>
+                <button class="addTabBtn" data-tab="image" type="button">图片</button>
+            </div>
             <button class="addPanelClose" id="addPanelClose">×</button>
-        </div>
-        <div class="addTabs">
-            <button class="addTabBtn active" data-tab="content">内容</button>
-            <button class="addTabBtn" data-tab="h3">大标题</button>
-            <button class="addTabBtn" data-tab="h4">小标题</button>
-            <button class="addTabBtn" data-tab="image">图片</button>
         </div>
         <div class="addTabContent">
             <div class="addTabPane active" data-tab="content">
