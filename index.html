@@ -11482,6 +11482,10 @@ window.syncBgVideo();
     onAppReady(function () { if (Store.migrated() && typeof showToastGlobal === "function") showToastGlobal("✅ 内容存储已升级为 IndexedDB（容量更大）"); });
 })();
 </script>
+<style>
+/* 快速滚动优化：去掉大范围模糊阴影和过渡，减轻卡片绘制 */
+#output>div:not(.divHighlight){box-shadow:0 2px 3px rgba(20,30,60,.28)!important;transition:none!important}
+</style>
 </body>
 
 </html>
